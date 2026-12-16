@@ -1,0 +1,113 @@
+/* Tools share a single dialog and keep drafts for the life of the tab. */
+#toolPanel {
+  --mint: #b0f3df; --sub: #c1ced4; --line: #ffffff17;
+  color-scheme: dark; font: 500 14px/1.42 Inter, sans-serif; color: #f1f7fa;
+  width: min(664px,calc(100vw - 32px)); height: min(546px,calc(100dvh - 32px)); max-height: none; max-width: none;
+  padding:0; border-radius: 25px; background: linear-gradient(135deg,#142836dd,#0c151de8);
+  box-shadow: 0 40px 90px #0007, inset 0 1px #ffffff10; border:1px solid #ffffff24;
+  backdrop-filter: blur(32px) saturate(125%); overflow:hidden;
+}
+#toolPanel[open] { display:grid; grid-template-columns: 199px 1fr; }
+#toolPanel::backdrop { background:#02091240; backdrop-filter:blur(4px); }
+#toolPanel aside { display:flex; flex-flow:column; border-right:1px solid var(--line); background:#080f171f; min-height:0; }
+#toolPanel .tool-brand { height:76px; padding:0 23px; font-size:18px; font-weight:680; letter-spacing:-.02em; display:flex; gap:10px; align-items:center; flex:none; }
+.tool-brand svg { color:var(--mint); width:22px; height:22px; }
+#toolPanel aside>small { margin:auto 24px 21px; padding-top:14px; font-size:12px; opacity:.65; }
+#toolPanel nav { padding:0 11px; display:flex; flex-direction:column; gap:4px; overflow:auto; scrollbar-width:thin; }
+#toolPanel nav button { display:flex; align-items:center; text-align:left; min-height:43px; background:none; gap:10px; color:var(--sub); border:1px solid transparent; flex:none; font-weight:510; }
+#toolPanel nav button[aria-pressed=true] { color:var(--mint); background:#8deedb17; border-color:#adffe714; }
+#toolPanel .active-tool::after { content:''; border-radius:100%; background:var(--mint); width:6px; height:6px; margin-left:auto; }
+#toolPanel .tool-main { position:relative; display:flex; flex-direction:column; min-height:0; min-width:0; }
+#toolPanel header { display:flex; align-items:center; justify-content:space-between; padding:0 21px 0 26px; height:76px; flex:none; }
+#toolPanel h2 { font-size:20px; margin:0; font-weight:640; letter-spacing:-.025em; }
+#toolPanel #toolBody { overflow:auto; min-height:0; padding:0 25px 20px; scrollbar-width:thin; scrollbar-color:#ffffff33 transparent; }
+#toolPanel section { display:grid; gap:16px; grid-template-columns:minmax(0,1fr); }
+#toolPanel #toolStatus:not(:empty) { position:absolute; bottom:18px; left:50%; transform:translateX(-50%); width:max-content; max-width:90%; background:var(--mint); color:#143b36;
+  padding:8px 14px; font-size:13px; border-radius:12px; pointer-events:none; box-shadow:0 8px 20px #0004; }
+#toolPanel button:not(.sp-close) { border:1px solid transparent; font:570 13.5px Inter,sans-serif;
+  border-radius:12px; padding:10px 12px; min-height:38px; cursor:pointer; transition:background .15s,transform .1s; }
+#toolBody button { background:#ffffff10; }
+#toolPanel button:hover:not(:disabled,.primary-key,[aria-pressed=true]) { background:#ffffff1f; }
+#toolPanel button:active:not(:disabled) { transform:scale(.97); }
+#toolPanel button:disabled { opacity:.44; cursor:default; }
+#toolPanel :focus-visible { outline:2px solid var(--mint); outline-offset:-2px; }
+#toolPanel button.primary-key { background:var(--mint); color:#10382d; font-weight:650; }
+#toolPanel button.primary-key:hover { background:#d0ffef; }
+#toolPanel label { margin:0; min-width:0; font-size:13px; color:var(--sub); display:grid; gap:8px; }
+#toolPanel :is(input:not([type=range]),textarea,select) {
+  display:block; margin:0; width:100%; min-width:0; background:#020a122f; color:white; font:500 15px/1.5 Inter,sans-serif;
+  border:1px solid #ffffff21; outline:none; border-radius:12px; padding:11px 13px;
+}
+#toolPanel :is(input:not([type=range]),textarea,select):focus { border-color:#b0f3df99; }
+#toolPanel input[aria-invalid=true] { border-color:#ffa591; }
+#toolPanel select { font-size:14px; }
+#toolPanel option { background:#162430; }
+#toolPanel textarea { resize:vertical; min-height:75px; max-height:240px; }
+#toolPanel small { color:var(--sub); font-size:12.5px; font-weight:460; }
+#toolPanel output { user-select:text; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+#toolPanel .tool-row { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+#toolPanel .tool-row label { flex:1; }
+#toolPanel .tool-result { background:#a7e6e610; border:1px solid #a7e6e61a; border-radius:16px; padding:16px 18px; display:grid; gap:4px; font-size:13px; }
+#toolPanel .tool-result output { font-size:30px; color:var(--mint); line-height:1.2; }
+#toolPanel #swapUnits { align-self:flex-end; height:46px; font-size:20px; }
+#toolPanel #tool-calculator { gap:12px; }
+.calc-screen { text-align:right; padding:9px 16px; background:#040e1670; border:1px solid #ffffff14; border-radius:16px; }
+#toolPanel .calc-screen input { font-size:30px; font-weight:570; text-align:right; padding:0; border:0; background:none; }
+.calc-screen:focus-within { border-color:#b0f3df55; }
+.calc-screen output { display:block; min-height:24px; color:var(--mint); font-size:16px; }
+.calc-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; }
+#toolPanel .calc-grid button { height:42px; padding:0; font-size:17px; }
+#toolPanel .calc-grid .operator { color:var(--mint); background:#a6e8df19; }
+#toolPanel .calc-grid button:first-child { color:#ffc9a3; }
+.calc-grid .primary-key { grid-column:span 3; }
+#toolPanel #tool-calculator small { font-size:11.5px; max-width:64%; }
+.qr-well { display:grid; place-items:center; height:228px; border-radius:15px; background:#020b1233; }
+.qr-well canvas { width:210px; height:210px; max-width:100%; object-fit:contain; border-radius:8px; image-rendering:pixelated; }
+.text-metrics { white-space:pre-wrap; font-size:12.5px; color:var(--mint); }
+.text-edits { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; }
+#toolPanel .text-edits button { padding:8px 4px; font-size:12px; }
+#tool-text .tool-row button { flex:1; }
+#toolPanel input[type=color] { height:47px; cursor:pointer; padding:3px; }
+#toolPanel input[type=color]::-webkit-color-swatch { border:0; border-radius:5px; }
+#toolPanel .color-test { padding:23px 16px; font-weight:660; font-size:16px; border-radius:14px; color:#000; }
+#toolPanel .color-test span:last-child { color:white; }
+.formats { display:grid; gap:5px; }
+.formats button { display:flex; justify-content:space-between; align-items:center; }
+.swatches button { flex:1; height:42px; }
+#toolPanel #tool-stopwatch { text-align:center; }
+#tool-stopwatch output { font-size:clamp(34px,7vw,68px); letter-spacing:-.05em; color:var(--mint); margin:15px auto; }
+#tool-stopwatch .tool-row button { flex:1; }
+#tool-stopwatch ol { font-size:13px; font-variant-numeric:tabular-nums; margin:0; padding:0; max-height:173px; overflow:auto; }
+#tool-stopwatch li { display:flex; justify-content:space-between; padding:8px 5px; border-bottom:1px solid var(--line); }
+#tool-stopwatch li span:nth-child(2){color:var(--sub)}
+#toolPanel .channels label { display:grid; grid-template-columns:94px 1fr 48px; gap:12px; align-items:center; min-height:48px; }
+.channels output { text-align:right; }
+.channels input { width:100%; min-width:0; }
+#toolPanel .channels input { background:transparent; margin:0; border:0; padding:0; }
+#toolPanel .channels input::-webkit-slider-thumb { width:16px; height:16px; margin-top:-5px; background:var(--mint); }
+#tool-sounds button { flex:1; }
+.mixer-art { display:flex; height:105px; align-items:center; justify-content:center; gap:1.2%; }
+.mixer-art i { width:1.22%; height:var(--level); border-radius:6px; background:linear-gradient(#c1fcec,#4ca4ba); }
+@media (prefers-reduced-motion:no-preference) {
+  .mixer-art.playing i { animation:pulse-wave .85s ease-in-out infinite alternate; }
+  @keyframes pulse-wave { to { transform:scaleY(.35); } }
+  #toolPanel[open] { animation:tools-open .23s var(--ease); }
+  @keyframes tools-open { from { opacity:0; transform:translateY(9px) scale(.985); } }
+}
+@media (max-width:650px) {
+  #toolPanel[open] { grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; height:min(614px,calc(100dvh - 24px)); width:calc(100vw - 22px); }
+  #toolPanel .tool-brand, #toolPanel aside>small { display:none; }
+  #toolPanel aside { border:0; border-bottom:1px solid var(--line); }
+  #toolPanel nav { flex-direction:row; padding:12px; scrollbar-width:thin; }
+  #toolPanel header { height:61px; padding:0 14px; }
+  #toolPanel #toolBody { padding:0 14px 14px; }
+  #toolPanel button:not(.sp-close) { font-size:12px; padding:8px; }
+  #toolPanel .calc-grid button { font-size:16px; }
+  #toolPanel .calc-screen input { font-size:26px; }
+  #toolPanel .text-edits { grid-template-columns:repeat(2,1fr); }
+  #toolPanel .color-test { font-size:13px; }
+  #toolPanel .tool-row { gap:6px; }
+  #toolPanel .channels label { gap:6px; grid-template-columns:84px 1fr 42px; }
+  #toolPanel #swapUnits { padding:6px; }
+  #toolPanel select { padding-inline:6px; }
+}

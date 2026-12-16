@@ -1,0 +1,78 @@
+{
+  "manifest_version": 3,
+  "name": "BetterTab V2.1",
+  "version": "2.1.0",
+  "description": "Live wallpapers, file transfer progress, local screen time by site, weather, habits and countdowns.",
+  "background": { "service_worker": "js/activity-worker.js", "type": "module" },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["js/upload-observer.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["js/transfer-ui.js", "js/transfer-overlay.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.primevideo.com/*",
+        "*://*.amazon.in/gp/video/*",
+        "*://*.amazon.com/gp/video/*",
+        "*://*.amazon.co.uk/gp/video/*",
+        "*://*.amazon.de/gp/video/*"
+      ],
+      "js": [
+        "js/watch-prime.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://www.netflix.com/*"
+      ],
+      "js": [
+        "js/watch-core.js",
+        "js/watch-netflix.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://*.hotstar.com/*",
+        "*://*.jiohotstar.com/*"
+      ],
+      "js": [
+        "js/watch-core.js",
+        "js/watch-hotstar.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "storage",
+    "downloads",
+    "idle",
+    "alarms",
+    "unlimitedStorage",
+    "favicon",
+    "geolocation"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {
+    "16": "assets/icon16.png",
+    "32": "assets/icon32.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  }
+}

@@ -1,0 +1,105 @@
+/* Motion layers and shortcuts */
+.wall {
+  filter: brightness(var(--wall-light,1)) blur(calc(var(--wall-blur,0) * 1px));
+}
+#wallMovie { transition: opacity .45s ease, filter .3s; }
+#wallMovie.playing, #sceneFx { opacity: 1; }
+#sceneFx { z-index: 2; object-fit: fill; }
+#sceneFx.sky-fx { z-index: 0; }
+.with-video .sky-shade { background: linear-gradient(#0005, #0002 45%, transparent 68%, #0003); }
+.with-video .time { text-shadow: 0 2px 11px #0005; }
+#toolsBtn {
+  display: flex; height: 44px; width: auto; align-items: center; gap: 8px; justify-content: center;
+  margin-left: auto; padding: 0 16px; border-radius: 26px; font-size: 13.5px; font-weight: 600;
+  position: relative;
+}
+#audioDot { position:absolute; width:9px; height:9px; right:0; top:1px; border:1px solid #234139; background:#83f9c9; border-radius:50%; }
+#widgetsBtn { margin-left: 10px; }
+#sceneControl, #zenBtn {
+  position: fixed; z-index: 5; bottom: 4.2vh;
+  border-radius: 32px; height: 40px; border: 1px solid var(--stroke);
+  background: var(--glass); backdrop-filter: blur(24px) saturate(135%); box-shadow: 0 3px 24px #0001;
+}
+#sceneControl { left: 26px; display: flex; align-items: center; padding: 3px; }
+#sceneControl button {
+  height: 32px; border: 0; border-radius: 20px; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; background: none; color: #f1fafb; transition: background .18s;
+}
+#sceneControl #scenePlay { width: 32px; background: #ffffff17; }
+#sceneControl #sceneLabel { padding: 0 10px; gap: 8px; font-size: 13px; font-weight: 560; }
+#sceneControl #sceneLabel:hover, #sceneControl #scenePlay:hover, #zenBtn:hover { background: #ffffff26; }
+#sceneName { max-width: 123px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#sceneLabel svg:last-child { opacity: .65; }
+.is-live #sceneLabel svg:first-child, #scenePlay.paused .pause-symbol, #scenePlay:not(.paused) .play-symbol { display: none; }
+#zenBtn { width: 40px; right: 26px; }
+body.tight-dock #sceneControl, body.tight-dock #zenBtn { bottom: auto; top: 78px; z-index: 4; }
+body.tight-dock #sceneControl { left: 26px; }
+body.tight-dock #sceneName, body.tight-dock #sceneLabel svg:last-child { display: none; }
+body.tight-dock #sceneLabel svg:first-child { display: block; }
+body.tight-dock #sceneControl #sceneLabel { width: 32px; padding: 0; }
+body:has(#zenView[open]) :is(.topbar, .dock-wrap, .widget-layer, .time, #sceneControl, #zenBtn) { visibility: hidden; }
+#zenView {
+  border: 0; width: 100%; height: 100%; max-width: none; max-height: none; cursor: pointer;
+  background: none; color: white; margin: 0; padding: 0; overflow: hidden;
+}
+#zenView::backdrop { background: none; }
+#zenView button { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  bottom: 6%; border-radius: 30px; padding: 11px 17px; font-size: 13px; outline: 0;
+  background: #050e19a1; border: 1px solid #ffffff22; animation: zen-hint 3s both; cursor: pointer; }
+@keyframes zen-hint { 0%, 70% {opacity:1} 100% {opacity:0} }
+@media(max-width: 660px) {
+  #toolsBtn { width: 44px; padding: 0; }
+  #toolsBtn span { display: none; }
+  body.clock-mini.tb-clock-right .time { padding-right: 88px; }
+}
+@media (max-width: 460px) {
+  .topbar { padding-inline:14px; }
+  #zenBtn {right:14px}
+  body.tight-dock #sceneControl {left:14px}
+}
+@media (max-width: 520px) and (min-height: 550px) {
+  body.tight-dock:not(.clock-mini) .time { top: max(126px,var(--clock-top)); }
+}
+@media (max-height: 520px) {
+  body.tight-dock #sceneControl, body.tight-dock #zenBtn { top: 68px; }
+  body:not(.clock-mini) .time { top: max(64px,var(--clock-top)); }
+}
+
+/* Wallpaper library */
+#settingsDialog .wall-for { font-weight: 600; font-size: 12px; color: #e4f2f5cd; margin: 14px 0 8px; }
+#settingsDialog #wallFor { margin-top: 0; }
+#settingsDialog .wall-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+#settingsDialog #wallGrid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.wall-cell { position: relative; min-width: 0; }
+.wall-cell .wall-item { aspect-ratio: 1.88; width: 100%; display: block; }
+#wallGrid .wall-item { aspect-ratio: 1.32; }
+#wallGrid .wi-name { padding-inline:5px; font-size: 10.5px; }
+.wall-item[aria-pressed=true] { box-shadow: 0 0 0 2px #99f2d7; }
+.wall-item[aria-pressed=true]::after {
+  content: ''; width: 12px; height: 12px; border-radius: 100%;
+  position: absolute; right: 8px; bottom: 8px; background: #99f2d7; box-shadow: 0 0 0 2px #0c292966;
+}
+#wallGrid .wall-item[aria-pressed=true]::after { top: 6px; right: 6px; width: 9px; height: 9px; }
+#mineGrid .wi-name { padding-right: 24px; }
+.live-badge { position:absolute; top:7px; left:7px; display: flex; gap:4px; align-items:center; font-size:9px; letter-spacing:.08em;
+  padding:3px 6px; border-radius:6px; background:#02111e80; color:white; font-weight:650; }
+.live-badge::before { content:''; width:5px; height:5px; border-radius:50%; background:#99f2d7; }
+.wall-delete { position:absolute; top:5px; right:5px; border:0; width:24px; height:24px; background:#050b17ae;
+  border-radius:24px; color:white; cursor:pointer; font-size:18px; line-height:1; }
+.wall-delete:hover { background:#b93841; }
+.wall-actions { display:flex; gap:9px; margin:14px 0 8px; }
+.wall-actions button { display:flex; justify-content:center; align-items:center; flex:1; cursor:pointer; padding:10px 3px;
+  gap:7px; background:#ffffff12; border:1px solid #ffffff16; border-radius:11px; font-size:12px; font-weight:620; }
+.wall-actions svg { fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.wall-actions #addClip { background:#b4f5e3; color:#122928; }
+.wall-actions button:hover { filter:brightness(1.1); border-color:#ffffff4f; }
+.wall-actions button:disabled { opacity:.65; cursor:progress; }
+#settingsDialog #uploadStatus { font-size:11.5px; color:#c2d0d5; }
+#settingsDialog .s-section[data-id=wallpaper] .s-head-sum { text-overflow:ellipsis; overflow:hidden; white-space:nowrap; }
+@media (max-width:380px) {
+  #settingsDialog #wallGrid {grid-template-columns:repeat(2,minmax(0,1fr));}
+  #wallGrid .wall-item {aspect-ratio:2;}
+}
+@media (prefers-reduced-motion:reduce) {
+  #wallMovie, .wall, .time {transition:none!important; animation:none!important}
+}
