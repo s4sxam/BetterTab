@@ -12,7 +12,6 @@ import { createSearch, ENGINES } from './search.js';
 import { flip, exit, measure, play, reducedMotion } from './motion.js';
 import { openNotes, NOTES_ICON } from './notes.js';
 import { setClock24 } from './timefmt.js';
-import { loadGoogleAccounts } from './google-widget.js';
 import { createLive, videoWallpaper, speedOf, dimOf, paused } from './live.js';
 import { setupTools } from './tools.js';
 import { initActivity, activitySettings } from './activity.js';
@@ -2747,22 +2746,6 @@ const widgets = createWidgetLayer({
 
 /* ============================ boot ============================ */
 
-// Look again when you come back to the tab (e.g. after opening Gmail).
-document.addEventListener('visibilitychange', () => { if (!document.hidden && state) addGoogleFolder(); });
-// The first time Gmail accounts are found on this browser, a "Gmail accounts" widget is added
-// for them (once; remove it and it stays gone, and it's always in + → Widgets).
-async function addGoogleFolder() {
-  if (state.gaccAdded) return;
-  const list = await loadGoogleAccounts().catch(() => []);
-  if (!list.length) return; // not signed in to Gmail yet: try again later
-  state.gaccAdded = true;
-  save();
-  if (!state.profiles.some((p) => (p.widgets || []).some((w) => w.type === 'gaccounts'))) {
-    if (state.settings.widgetsShown === false) { state.settings.widgetsShown = true; applyWidgetsShown(); }
-    widgets.add('gaccounts');
-  }
-}
-
 const live = createLive({
   profile, save, refresh: () => { if (sdlg.open) settingsUI.refresh(); },
   showSettings: () => {
@@ -2777,7 +2760,7 @@ setupTools({ palette: () => wallPalette, onOpen: () => { closeSettings(); setDra
 
 async function boot() {
   store.remove('watch:youtube'); // Keep watching no longer supports YouTube
-  store.remove('gacc:seen');     // the old Gmail-page account list (accounts now come from Gmail's feed)
+  store.remove('gacc:seen');     // obsolete account cache
   const got = await store.get(['state','btActivity','btTimes']);
   initActivity(got,()=>{ if(sdlg.open) settingsUI.refresh(); });
   const firstNotes = !got.state?.notesAdded; // Notes was just added to the bar: keep that
@@ -2799,7 +2782,6 @@ async function boot() {
   await renderContinue().catch(() => {});
   showWidgetsFirst();
   refreshWeather();
-  addGoogleFolder();
   setTimeout(showClockFirst, 1500); // a wallpaper that never loads still gets its clock
   setTimeout(showWidgetsFirst, 1500); // and widgets show even if something above got stuck
   setTimeout(() => { booted = true; }, 600);

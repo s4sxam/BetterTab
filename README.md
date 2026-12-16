@@ -1,4 +1,6 @@
-# BetterTab V2.1
+# BetterTab V2.1.1
+
+Version 2.1.1 fixes a recurring Gmail sign-in prompt in Brave. BetterTab no longer checks the Gmail inbox feed at startup, on tab changes or in the background. Click your Gmail shortcut to open the inbox as usual.
 
 **BetterTab V2.1** is a privacy-focused, customizable browser New Tab extension built with Manifest V3. It combines live & 3D depth-layered wallpapers, a floating website file-transfer monitor, local 7-day screen time tracking, customizable widgets, built-in productivity tools, and separate **Chill** and **Work** modes.
 
@@ -121,7 +123,7 @@ Click **+** in the dock, switch to **Widgets**, and select or search for a card.
 | **Notes** | Quick preview and access to your saved notes. |
 | **Calendar / Events** | Month view and ICS calendar agenda feed. |
 | **GitHub / GitLab / Jira** | Contribution graph, merge requests, and assigned issues. |
-| **Gmail accounts** | Lists Gmail accounts signed in on the browser (`/u/0`, `/u/1`, etc.) for one-click inbox switching. |
+| **Gmail accounts** | Right-click the widget and choose **Settings → Account shortcuts** to set how many shortcuts to show. They follow Google's sign-in order. Turn off **Use saved labels** if an account name is out of date. |
 | **Pinterest** | Display pins from public boards/profiles or connected account feeds. |
 
 ---
@@ -201,7 +203,7 @@ Open **Tools** in the top-right corner or press **`Alt + T`**:
 ## Privacy & Updates
 
 - All tools, live scenes, notes, transfer stats, and 3D depth processing run locally on your device.
-- External requests happen only when you use online features such as weather (Open-Meteo), web search, icon lookup, optional widgets (GitHub/GitLab/Jira/Pinterest/Gmail feed), or downloading the optional 3D depth model from Hugging Face.
+- Weather, search, icon lookup, connected widgets and optional 3D model downloads can contact their respective services. Gmail shortcuts use locally stored labels and the bundled Gmail icon.
 - This custom edition uses **manual updates**: automatic remote update checks are disabled so upstream releases do not overwrite your customizations.
 
 ---

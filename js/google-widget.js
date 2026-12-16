@@ -1,53 +1,27 @@
-// Gmail accounts: every Gmail account signed in on this browser, in Gmail's own order (/u/0, /u/1,
-// …). Click one to open its inbox.
-//
-// Found through Gmail's inbox feed (mail.google.com/mail/u/N/feed/atom), read with the browser's
-// own Gmail sign-in: it says which email is signed in at each number. BetterTab asks /u/0, /u/1,
-// … until a number isn't signed in. No password or token is involved, and the list is kept only
-// on this computer ('gacc:list', left out of backups).
+// Local shortcuts only. Even checking the Atom feed for an unused Gmail slot
+// can open a browser sign-in dialog before JavaScript receives a response.
 import * as store from './store.js';
 import { note } from './quiet-errors.js';
 
-const CACHE = 'gacc:list';
 const MAX = 10;
-const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
+const slotCounts = new WeakMap();
 
-async function readSlot(u) {
-  const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), 8000);
-  try {
-    // Don't follow a redirect to Google's sign-in page. That is what pops the account
-    // chooser in the Chrome menu. A signed-in inbox answers here on its own.
-    const r = await fetch(`https://mail.google.com/mail/u/${u}/feed/atom`, { credentials: 'include', redirect: 'manual', cache: 'no-store', signal: ctrl.signal });
-    if (r.type === 'opaqueredirect' || !r.ok) return null;
-    const xml = await r.text();
-    // <title>Gmail - Inbox for name@gmail.com</title>
-    const email = ((xml.match(/<title>([^<]*)<\/title>/) || [])[1]?.match(EMAIL) || xml.match(EMAIL) || [])[0];
-    if (!email) return null;
-    return { index: u, email };
-  } finally {
-    clearTimeout(t);
+async function shortcuts(data) {
+  const saved = await store.get('gacc:list').catch(() => ({}));
+  const labels = new Map();
+  for (const item of Array.isArray(saved['gacc:list']) ? saved['gacc:list'] : []) {
+    if (Number.isInteger(item?.index) && item.index >= 0 && item.index < MAX &&
+        typeof item.email === 'string' && item.email.includes('@')) {
+      labels.set(item.index, item.email);
+    }
   }
-}
-
-/** [{ index, email }] in /u/N order. Throws when Gmail can't be reached at all. */
-export async function fetchGoogleAccounts() {
-  const list = [];
-  for (let u = 0; u < MAX; u++) {
-    const acc = await readSlot(u);
-    // a number past the last account isn't signed in (or Gmail sends it back to /u/0)
-    if (!acc || list.some((a) => a.email.toLowerCase() === acc.email.toLowerCase())) break;
-    list.push(acc);
-  }
-  await store.set({ [CACHE]: list });
-  return list;
-}
-
-/** The last list straight away (fresh: false), or a fresh one, falling back to the last. */
-export async function loadGoogleAccounts({ fresh = true } = {}) {
-  const cached = (await store.get(CACHE))[CACHE] || [];
-  if (!fresh) return cached;
-  try { return await fetchGoogleAccounts(); } catch (e) { note('Gmail accounts not readable right now', e); return cached; }
+  const count = Number.isInteger(data.shortcutCount)
+    ? Math.max(1, Math.min(MAX, data.shortcutCount))
+    : Math.max(0, ...labels.keys()) + 1;
+  slotCounts.set(data, count);
+  return Array.from({ length: count }, (_, index) => ({
+    index, email: labels.get(index) || '', key: labels.get(index) || 'slot-' + index,
+  }));
 }
 
 // Gmail's four-colour M, Drive's triangle, the Google G, and Calendar's date mark.
@@ -68,7 +42,7 @@ const SERVICES = {
 export const googleWidgets = {
   gaccounts: {
     name: 'Gmail accounts',
-    description: 'Every Gmail account signed in on this browser. Click one to open its inbox.',
+    description: 'Open Google accounts by number. Choose how many shortcuts to show in Settings.',
     icon: GMAIL,
     theme: {}, // its own look ("Default"): white, like Gmail
     hideName: true, // it has its own heading with the Gmail logo
@@ -89,7 +63,7 @@ export const googleWidgets = {
       function draw(accounts = all) {
         all = accounts;
         const hidden = new Set((d.hidden || []).map((e) => e.toLowerCase()));
-        const shown = all.filter((a) => !hidden.has(a.email.toLowerCase()));
+        const shown = all.filter((a) => !hidden.has(a.key.toLowerCase()));
         const svc = SERVICES[d.open] || SERVICES.gmail;
         body.querySelector('.gm-logo').innerHTML = svc.logo;
         body.querySelector('.gm-title').textContent = svc.label;
@@ -100,30 +74,29 @@ export const googleWidgets = {
         list.classList.toggle('gm-nodomain', d.showDomain === false);
         empty.hidden = shown.length > 0;
         list.hidden = !shown.length;
-        empty.querySelector('p').textContent = all.length
-          ? 'All your accounts are hidden. Show them again from Settings.'
-          : 'Sign in to Gmail in this browser and your accounts show up here.';
+        empty.querySelector('p').textContent = 'All shortcuts are hidden. Show them again in Settings.';
         list.replaceChildren(...shown.map((acc) => {
           const li = document.createElement('li');
           li.className = 'gm-item';
           const a = document.createElement('a');
           a.className = 'gm-row';
           a.href = svc.url(acc.index);
-          a.title = `Open ${svc.label} for ${acc.email}`;
+          const account = 'Account ' + (acc.index + 1);
+          a.title = `Open ${svc.label} · ${account}`;
           if (d.newTab) { a.target = '_blank'; a.rel = 'noopener'; }
-          const [user, domain] = acc.email.split('@');
+          const [user, domain] = d.useLabels === false ? [] : acc.email.split('@');
           a.innerHTML = '<span class="gm-mail"><b></b><span></span></span>';
-          a.querySelector('b').textContent = user;
-          a.querySelector('.gm-mail span').textContent = '@' + domain;
+          a.querySelector('b').textContent = user || account;
+          a.querySelector('.gm-mail span').textContent = domain ? '@' + domain : '';
           // take it off this list (Settings → "Show hidden accounts" brings it back)
           const x = document.createElement('button');
           x.type = 'button';
           x.className = 'gm-x';
           x.innerHTML = X;
           x.title = 'Remove from this list';
-          x.setAttribute('aria-label', `Remove ${acc.email} from this list`);
+          x.setAttribute('aria-label', `Remove ${account} from this list`);
           x.addEventListener('click', () => {
-            d.hidden = [...new Set([...(d.hidden || []), acc.email])];
+            d.hidden = [...new Set([...(d.hidden || []), acc.key])];
             api.save();
             if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
               li.animate([{ opacity: 1, height: li.offsetHeight + 'px', marginBottom: '2px' }, { opacity: 0, height: '0px', marginBottom: '0px' }], { duration: 220, easing: 'ease' }).finished.then(() => draw(), () => draw());
@@ -135,19 +108,15 @@ export const googleWidgets = {
         api.setCount('');
       }
 
-      // What we had straight away, then a fresh look; again when you come back to the tab and every few minutes.
-      const refresh = () => { if (body.isConnected) loadGoogleAccounts().then((l) => { if (body.isConnected) draw(l); }, note); };
-      loadGoogleAccounts({ fresh: false }).then((l) => draw(l), note);
-      refresh();
-      const every = setInterval(() => { if (!body.isConnected) clearInterval(every); else if (!document.hidden) refresh(); }, 5 * 60 * 1000);
-      const onVis = () => { if (!body.isConnected) document.removeEventListener('visibilitychange', onVis); else if (!document.hidden) refresh(); };
-      document.addEventListener('visibilitychange', onVis);
+      shortcuts(d).then(draw, note);
     },
     settings: (w) => [
+      { label: 'Account shortcuts', stepper: { min: 1, max: MAX }, get: () => w.data.shortcutCount || slotCounts.get(w.data) || 1, set: (v) => { w.data.shortcutCount = v; } },
       { label: 'Click opens', choice: Object.entries(SERVICES).map(([id, s]) => [id, s.label]), get: () => w.data.open || 'gmail', set: (v) => { w.data.open = v; } },
+      { label: 'Use saved labels', get: () => w.data.useLabels !== false, set: (v) => { w.data.useLabels = v; } },
       { label: 'Show the part after @', hint: 'Like @gmail.com', get: () => w.data.showDomain !== false, set: (v) => { w.data.showDomain = v; } },
       { label: 'Open in a new tab', get: () => !!w.data.newTab, set: (v) => { w.data.newTab = v; } },
-      { note: 'Accounts show in Gmail’s order. Hover one and press × to remove it from this list (you stay signed in).' },
+      { note: 'Shortcuts follow Google’s sign-in order. Saved labels can go out of date. Turn them off to use account numbers.' },
       { actions: [{ label: 'Show hidden accounts', disabled: () => !(w.data.hidden || []).length, run: () => { w.data.hidden = []; } }] },
     ],
   },

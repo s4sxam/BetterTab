@@ -409,6 +409,10 @@ export function letterTile(name) {
  *      or { kind: 'data', dataUrl, source } for anything cached locally.
  */
 export async function resolveIcon(pageUrl, { brandfetchId = '', skipBrandfetch = false, page = null, name = '', withBare = false } = {}) {
+  // A stale dock icon or the app picker should never probe a private inbox.
+  if (/^https?:\/\/mail\.google\.com(?:[/?#]|$)/i.test(pageUrl)) {
+    return { kind: 'remote', source: 'packaged', url: 'assets/apps/googlemail.svg' };
+  }
   // Brandfetch is checked after the App Store and the site's own app icon.
   const brandfetch = brandfetchId && !skipBrandfetch
     ? async () => {
