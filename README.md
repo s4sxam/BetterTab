@@ -1,102 +1,214 @@
 # BetterTab V2.1
 
-BetterTab V2.1 adds a website transfer panel, local screen time and five new widgets to the live wallpaper edition. This is a custom build based on [BetterTab by Rahul Codes](https://github.com/rahul-codes-insta/better-tab).
+**BetterTab V2.1** is a privacy-focused, customizable browser New Tab extension built with Manifest V3. It combines live & 3D depth-layered wallpapers, a floating website file-transfer monitor, local 7-day screen time tracking, customizable widgets, built-in productivity tools, and separate **Chill** and **Work** modes.
+
+This is a custom edition based on [BetterTab by Rahul Codes](https://github.com/rahul-codes-insta/better-tab).
+
+![BetterTab New Tab Preview](assets/screenshot.jpg)
 
 ![Weather, screen time and widgets around the clock in a test profile](assets/widgets-preview.jpg)
 
-## Install or update
+---
 
-**Already using V2?** First open **Settings → Backup → Export** and keep your original media files. For an in-place upgrade, close your BetterTab tabs, extract the new ZIP, then copy the **contents** of BetterTab-V2.1 into the folder your browser currently loads. The new manifest.json should replace the previous manifest.json at the same level. Keep the path unchanged. On the extensions page, click **Reload** and review any new permissions. Refresh open websites so the new overlay can load.
+## Key Features
 
-**For a separate installation**
+- **Live & Depth-Layered Wallpapers**: Built-in animated scenes (**Aurora**, **Fireflies**, **Rainfall**, **First snow**), still mountain/landscape photos with clock-behind-foreground depth cutouts, custom **MP4 / WebM** video loops, and custom photos.
+- **On-Device 3D Wallpaper Engine**: Uses ONNX Runtime Web + Depth Anything V2 Small (~27 MB optional download) directly in your browser to turn any photo into a depth-masked wallpaper where the clock tucks behind foreground elements.
+- **Website File Transfer Monitor**: Floating corner overlay on regular websites and a **Transfer speeds** widget showing live upload/download rates, percentage, remaining bytes, and ETA.
+- **Local Screen Time Tracker**: Opt-in per-website daily time tracking (last 7 days) with automatic idle detection—stored strictly on your device.
+- **Rich Widget Grid**: Drag-and-drop, snap-to-grid or free-move widgets including **Weather**, **Rain outlook**, **Transfer speeds**, **Screen time**, **Daily habit**, **Countdown**, **To-do**, **World clock**, **App folder**, **Pomodoro**, **Notes**, **Calendar**, **Events**, **GitHub**, **GitLab**, **Jira**, **Gmail accounts**, **Pinterest**, and **Quick capture**.
+- **Built-in Tools (`Alt + T`)**: Calculator, Unit Converter, QR Code Generator, Text Tools, Color Picker & Contrast Checker, Date Calculator, Stopwatch, and Ambient Sound Mixer.
+- **Chill & Work Modes**: Up to 5 customizable modes, each with its own apps, wallpaper, clock styling, and widgets.
+- **App Bar, Search & Keep Watching**: Unified app/web search bar across 15 engines, automatic icon lookup, and **Keep watching** progress cards for Prime Video, Netflix, and JioHotstar.
+- **JSON Backup & Restore**: Export/import your apps, modes, widgets, notes, and settings anytime.
 
-1. Extract the ZIP to a permanent location. If you already have the unpacked **BetterTab-V2.1** folder, use it directly.
-2. Open `chrome://extensions` in Chrome or `edge://extensions` in Edge and switch on **Developer mode**.
-3. Disable the previous BetterTab version so only one extension controls new tabs and monitors transfers. Choose **Load unpacked**, select **BetterTab-V2.1** and open a new tab. Review any prompts from the browser.
-4. Refresh websites that were open before installation.
-5. If needed, import your previous JSON file under **Settings → Backup → Import**. In V1, enable **Advanced** to find Backup.
+---
 
-A new folder may have separate storage. A backup can transfer apps, modes, notes, widget settings and habit check-ins. Keep it private. Personal media and the optional depth model stay in their original browser storage. Re-add media from your files if needed. Screen-time totals and monitoring preferences are excluded from backups.
+## How to Add the Extension (Step by Step)
 
-## Monitor file transfers
+BetterTab V2.1 works on **Google Chrome**, **Microsoft Edge**, **Brave**, **Arc**, and other Chromium-based browsers.
 
-The small panel appears during supported file transfers on regular web pages. It shows uploads in lilac and downloads in mint. A file with a known total shows its percentage complete, percentage remaining, amount left and estimated time. Rates are measured in bytes per second using recent samples. Actual rates can fluctuate.
+### Step 1: Get the Extension Files
+**Option A — Download ZIP from GitHub**
+1. Click the green **Code** button on the GitHub repository page and choose **Download ZIP**.
+2. Extract the downloaded ZIP file to a permanent folder on your computer (for example, `Documents/BetterTab-V2.1`).
+   > **Important:** Do not delete or move this folder after loading the extension—your browser reads the extension directly from this location.
+
+**Option B — Clone with Git**
+```bash
+git clone https://github.com/s4sxam/BetterTab.git
+```
+Ensure the folder you select in Step 4 is the directory that directly contains `manifest.json`.
+
+### Step 2: Open Your Browser's Extensions Page
+Open a new tab and go to the extensions page for your browser:
+- **Google Chrome**: `chrome://extensions`
+- **Microsoft Edge**: `edge://extensions`
+- **Brave**: `brave://extensions`
+
+### Step 3: Enable Developer Mode
+1. Look for the **Developer mode** toggle (top-right in Chrome/Brave, or bottom-left/top-right in Edge).
+2. Switch **Developer mode** **ON**.
+
+### Step 4: Load the Unpacked Extension
+1. Click **Load unpacked**.
+2. Browse to the extracted/cloned folder and select the folder containing `manifest.json`.
+3. Confirm any permission prompts shown by the browser.
+4. *(Recommended)* If you had an older version of BetterTab installed, disable or remove the old version first so only one extension controls your New Tab page.
+
+### Step 5: Start Using BetterTab
+1. Open a **New Tab** (`Ctrl + T` / `Cmd + T`). If the browser asks whether to keep BetterTab as your New Tab page, click **Keep it**.
+2. Refresh any websites that were already open before installation so the transfer overlay and content scripts can attach.
+
+---
+
+## Updating from an Earlier Version
+
+1. Open **Settings → Backup → Export** and save your JSON backup file. Keep any personal video/photo wallpaper files separately.
+2. Close open BetterTab new-tab pages.
+3. Extract or pull the latest files into the **exact same folder** your browser currently loads (so `manifest.json` replaces the previous `manifest.json` at the same path).
+4. Go to `chrome://extensions` (or `edge://extensions`), find **BetterTab V2.1**, and click the **Reload** icon.
+5. Refresh open websites so the updated overlay script loads.
+
+*(A separate installation folder creates separate browser storage; if switching folders, import your JSON backup under **Settings → Backup → Import** and re-add personal media files.)*
+
+---
+
+## Running as a Local Web Preview (Optional)
+
+You can also preview the New Tab UI and 3D Wallpaper Engine as a standalone web page using Node.js:
+
+```bash
+npm install
+npm run dev
+```
+
+Then open `http://localhost:3000` in your browser.
+
+> **Note:** Browser-extension APIs (cross-tab website upload/download overlay, background screen-time tracking, streaming site **Keep watching** observers, and `chrome.identity` Pinterest OAuth) only run when loaded as an unpacked browser extension. Everything else—clock, wallpapers, 3D Wallpaper Engine, Notes, Tools, widgets, and local storage—works in the web preview.
+
+---
+
+## Monitor File Transfers
+
+The compact floating panel appears on regular HTTP/HTTPS web pages during supported uploads and downloads. Uploads appear in lilac and downloads in mint, showing progress percentage, remaining bytes, live transfer rate, and estimated time remaining.
 
 ![A test upload and download running at the same time](assets/transfers-preview.jpg)
 
-- Press **−** to minimize the panel or **+** to expand it. Press **×** to dismiss the displayed transfers on that page. The transfers continue.
-- Use **Settings → Transfers & screen time** to move the panel or turn off the overlay, download monitoring or upload monitoring independently.
-- Use **+ → Widgets → Transfer speeds** to follow transfers from the new-tab page. In a compact widget, scroll through concurrent transfers. Right-click and choose **Appearance** to select the larger size.
-- The meter covers supported browser file transfers. It excludes other programs, general page traffic and streaming bandwidth. Browser-internal pages, restricted sites and private windows do not get the panel.
-- Browser-managed downloads use the browser's own byte counts. When file size is unknown, the panel shows the measured rate and transferred amount. The ETA appears after progress samples arrive.
-- Upload monitoring observes standard file and binary uploads from the main page. Measurable XMLHttpRequest uploads get live numbers. Fetch uploads with a direct file body and some cross-origin uploads can show start and finish only. Chunked uploads may appear per request. Some custom transports, frames, worker uploads and regular form navigations are outside its scope. Very short transfers are filtered to prevent flashing.
-- The monitor uses sizes, timing and status. It does not save file contents, filenames or transfer addresses. Turn off **Website uploads** and refresh a page if it has a compatibility problem.
+- Press **−** to minimize, **+** to expand, or **×** to dismiss the panel on that page (transfers continue in the background).
+- Configure placement (**Bottom left**, **Bottom right**, **Top right**) or toggle download/upload monitoring independently in **Settings → Transfers & screen time**.
+- Add the **Transfer speeds** widget (**+ → Widgets → Transfer speeds**) to watch active transfers from your New Tab page.
+- Browser-internal pages, restricted sites, and incognito/private windows are excluded.
 
-## Add widgets
+---
 
-Click the **+** in the dock, choose **Widgets**, then search or select a card. Drag its header to move it. Right-click to edit the widget, change its appearance or remove it. New cards favor the sides to leave the clock visible.
+## Widgets
 
-| Widget | How to use it |
+Click **+** in the dock, switch to **Widgets**, and select or search for a card. Drag a widget by its top bar to move it, or right-click it for appearance (**Default**, **Glass**, **Dark**, **Clear**), size (`2×2`, `2×4`, `4×2`, `4×4`), and widget settings.
+
+| Widget | Description |
 | --- | --- |
-| Weather | Choose a city or select **Use my location** in widget settings. Resize for hourly and daily forecasts, humidity, wind and UV. |
-| Rain outlook | See precipitation chances for the next six hourly slots, current temperature and peak chance. Each weather widget can have its own city. Set a shared city and temperature unit in **Settings → Weather**. |
-| Transfer speeds | See current upload and download rates, progress and time remaining. No speed test or separate file download is required. |
-| Screen time | Choose **Start tracking** to opt in. **All sites** opens today’s breakdown and a seven-day report. |
-| Daily habit | Click the habit name to rename it and click a day to check it off or undo it. Add another card for a separate habit. |
-| Countdown | Click the event name to choose a date. The card counts calendar days and shows elapsed days after the event. |
+| **Weather** | City or geolocation weather with resizable hourly/daily forecast, humidity, wind, and UV. |
+| **Rain outlook** | Next 6 hourly precipitation chances, current temperature, and peak chance. |
+| **Transfer speeds** | Live upload/download speeds, progress bars, and time remaining on your New Tab page. |
+| **Screen time** | Daily site breakdown and 7-day history report (opt-in). |
+| **Daily habit** | Track a daily habit across calendar days; add multiple cards for multiple habits. |
+| **Countdown** | Count down calendar days to an event (and elapsed days afterward). |
+| **To-do** | Lightweight checklist widget (add multiple lists). |
+| **World clock** | Track up to 4 time zones at a glance. |
+| **App folder** | Group shortcuts into a compact folder widget. |
+| **Pomodoro** | Focus timer with work/break cycles. |
+| **Notes** | Quick preview and access to your saved notes. |
+| **Calendar / Events** | Month view and ICS calendar agenda feed. |
+| **GitHub / GitLab / Jira** | Contribution graph, merge requests, and assigned issues. |
+| **Gmail accounts** | Lists Gmail accounts signed in on the browser (`/u/0`, `/u/1`, etc.) for one-click inbox switching. |
+| **Pinterest** | Display pins from public boards/profiles or connected account feeds. |
 
-## Screen time and privacy
+---
 
-Tracking starts off. Only the active website in the focused browser window counts. Background tabs, minimized windows, private tabs, internal pages and time after one minute of system inactivity are excluded. The time history keeps hostname totals for today and the previous six local calendar days. Paths, query strings and page titles are excluded. Subdomains are listed separately.
+## Play a Live Wallpaper & 3D Engine
 
-Use **Settings → Transfers & screen time → View sites** to pause or restart collection. **Clear history** removes saved totals. Removing a display widget alone keeps these preferences unchanged.
+Click the scene pill in the lower-left corner or open **Settings → Wallpaper & motion**:
 
-V2.1 adds **downloads** for progress, **idle** to pause site timing and **alarms** for periodic time accounting. It uses the existing website permissions for the panel and file progress observers on HTTP and HTTPS pages. The browser may describe the downloads permission as managing downloads. The panel only displays status and never cancels or pauses your files.
+- **Built-in Live Scenes**: **Aurora**, **Fireflies**, **Rainfall**, and **First snow** render locally on canvas.
+- **Built-in Depth Photos**: **Mountains**, **Dusk**, **Glen**, and **Mist** include foreground cutouts so the clock sits behind the landscape.
+- **Custom Videos & Photos**: Upload **MP4** or **WebM** loops (saved locally in IndexedDB) or still images.
+- **Playback Controls**: Play/pause, speed (**0.5× to 2×**), dimming (**0–70%**), and blur (**0–20**).
+- **3D Wallpaper Engine**: Download the optional ~27 MB depth model to automatically separate foreground and background on your own photos, touch up edges with a brush, and customize clock height, fade, and palette colors.
 
-## Play a live wallpaper
+---
 
-Click the scene name at the lower left, or use **Settings → Wallpaper & motion**. On smaller windows, look for the landscape icon below the mode switch.
+## Tools & Keyboard Shortcuts
 
-- Choose **Aurora**, **Fireflies**, **Rainfall** or **First snow**. Each one runs locally. The four original still photos remain available.
-- Select **Add video** and choose a browser-compatible MP4 or WebM file. Videos play muted on a loop and fill the tab. A short landscape clip usually looks best. Try H.264 MP4 or VP9 WebM if a file cannot play.
-- Use the play or pause button next to the scene name. Change the speed from **0.5× to 2×** or adjust dimming in the same settings section. These preferences and the selected wallpaper belong to the current mode. Blur follows your shared or separate mode settings.
-- Switch to another tab to pause the animation automatically. If your operating system requests reduced motion, use Play to start it manually.
-- Press **Alt + Z** or click the corner icon on the lower right for an unobstructed view. Click anywhere or press **Esc** to return.
-- Select **Add photo** for a static background. The optional **3D Wallpaper Engine** creates a foreground cutout on a still photo. For videos, the clock sits in front and the first frame supplies the clock color palette.
+Open **Tools** in the top-right corner or press **`Alt + T`**:
 
-Personal media is copied to the browser's local storage. Deleting it in **My library** removes the local copy and switches affected modes to Mountains. The source file stays on your device.
-
-## Tools
-
-Choose **Tools** at the upper right or press **Alt + T** while the page has focus. If your browser uses the shortcut, use the button. Press **Esc** to close the panel.
-
-| Tool | What you can do |
+| Tool | Capabilities |
 | --- | --- |
-| Calculator | Type an expression or use the keypad. Try `(125+75)*15%`. Press Enter to use the result. |
-| Unit converter | Convert length, mass, temperature, speed, area, volume, time and data. Swap the units in one click. |
-| QR code | Turn a link or text into a QR code and save the PNG locally. |
-| Text tools | Count words and characters, change case, trim spacing, remove duplicate lines or save a text file. |
-| Colors | Copy HEX, RGB or HSL values, check contrast with black or white and sample a wallpaper color. The screen picker depends on browser support. |
-| Date calculator | Count days between dates or add and subtract calendar days. |
-| Stopwatch | Start, pause, record laps and resume. The stopwatch keeps running while the tool panel is closed. |
-| Sound mixer | Mix soft rain, ocean waves and brown noise. Press Play to start. The mix continues in this tab until you pause it or close the tab. |
+| **Calculator** | Keyboard & keypad expressions like `(125+75)*15%` with instant history. |
+| **Unit converter** | Length, mass, temperature, speed, area, volume, time, and data with one-click swap. |
+| **QR code** | Generate QR codes for links or text and download as PNG. |
+| **Text tools** | Word/character counts, case transforms, whitespace cleanup, duplicate line removal, and `.txt` export. |
+| **Colors** | Convert HEX/RGB/HSL, check black/white contrast ratios, and sample wallpaper palette colors. |
+| **Date calculator** | Days between dates and date offset arithmetic. |
+| **Stopwatch** | Lap timer that keeps running while the panel is closed. |
+| **Sound mixer** | Mix soft rain, ocean waves, and brown noise locally in the tab. |
 
-Tool inputs, laps and mixes last only for this tab. Use Notes or export a text file for anything you want to keep.
+### Keyboard Shortcuts
+- **`Alt + T`**: Open or close **Tools**
+- **`Alt + Z`**: Zen mode (wallpaper only; click or press **`Esc`** to return)
+- **`/`** (or type anywhere): Focus the search bar
+- **`Arrow Left` / `Arrow Right`**: Navigate dock tiles
+- **`Esc`**: Close open menus, dialogs, or Zen mode
 
-## Existing features
+---
 
-Use **+** in the dock for apps and widgets. Drag an app to reorder it or right-click to edit it. Switch **Chill** and **Work** at the upper left. The clock and wallpaper settings change with the mode. The original app search, Notes, weather, widgets, night mode and supported streaming shortcuts remain available.
+## Screen Time & Privacy
 
-## Privacy and updates
+- **Tracking starts off** by default. Only the active website in the focused window counts; background tabs, minimized windows, incognito/private tabs, internal pages, and time after 1 minute of inactivity are excluded.
+- History stores hostname totals for **today and the previous 6 local calendar days**—never URLs, paths, query strings, or page titles.
+- Use **Settings → Transfers & screen time → View sites** to pause, resume, or clear saved history.
 
-The tools and live scenes run on your device. The extension still has broad website access for existing features, including fetching icons. The original Gmail account discovery can check Gmail using your browser session. The existing streaming scripts run on supported sites for watch progress. Search, weather, connected widgets and optional model downloads can contact their respective services.
+### Extension Permissions Explained
 
-This custom edition uses manual updates. The original automatic release checker and installer have been removed so an upstream release cannot replace your V2 changes. Export a backup before updating. When replacing the files of the same unpacked installation, keep the directory path and click **Reload** on the extension card.
+| Permission | Purpose |
+| --- | --- |
+| `storage` & `unlimitedStorage` | Save apps, widgets, settings, notes, custom icons, and local media wallpapers on your device. |
+| `downloads` | Read browser download progress, speed, and remaining bytes for the transfer monitor. |
+| `idle` & `alarms` | Pause screen-time tracking after 1 minute of inactivity and run periodic accounting. |
+| `favicon` | Fallback icon resolution for bookmarked websites. |
+| `geolocation` | Optional current-location lookup when **Use my location** is chosen for weather. |
+| `host_permissions` (`<all_urls>`) | Display the optional transfer overlay on HTTP/HTTPS pages, observe page uploads, fetch site icons, and support streaming **Keep watching** cards. |
 
-## Credits
+---
 
-- Original BetterTab code and assets by Rahul Codes, supplied under the [MIT license](LICENSE).
-- QR Code Generator for JavaScript 2.0.4 by Kazuhiko Arase, [MIT license](vendor/qr/LICENSE).
-- [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) and the optional [Depth Anything V2 Small](https://huggingface.co/onnx-community/depth-anything-v2-small) model power the photo engine.
-- [Inter](https://rsms.me/inter/) and [Oswald](https://fonts.google.com/specimen/Oswald) are distributed under the SIL Open Font License.
+## Project Structure
 
+```text
+├── manifest.json          # Chrome/Edge Manifest V3 extension configuration
+├── newtab.html            # Main New Tab application entry
+├── engine.html            # 3D Wallpaper Engine page (ONNX depth segmentation)
+├── styles.css             # Core layout, dock, clock, and settings styles
+├── v2.css / tools.css / activity.css / engine.css
+├── server.js              # Optional Express static server for local web preview
+├── package.json           # Node.js scripts (dev, start, build, lint)
+├── js/                    # Modular ES modules (app, widgets, tools, activity, engine, etc.)
+├── assets/                # Built-in wallpapers, foreground masks, fonts, and app icons
+└── vendor/                # Bundled ONNX Runtime Web (ort) and QR code libraries
+```
+
+---
+
+## Privacy & Updates
+
+- All tools, live scenes, notes, transfer stats, and 3D depth processing run locally on your device.
+- External requests happen only when you use online features such as weather (Open-Meteo), web search, icon lookup, optional widgets (GitHub/GitLab/Jira/Pinterest/Gmail feed), or downloading the optional 3D depth model from Hugging Face.
+- This custom edition uses **manual updates**: automatic remote update checks are disabled so upstream releases do not overwrite your customizations.
+
+---
+
+## Credits & License
+
+- Original BetterTab code and assets by Rahul Codes, distributed under the [MIT License](LICENSE).
+- QR Code Generator for JavaScript 2.0.4 by Kazuhiko Arase ([MIT License](vendor/qr/LICENSE)).
+- [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) and [Depth Anything V2 Small](https://huggingface.co/onnx-community/depth-anything-v2-small) power the 3D Wallpaper Engine.
+- [Inter](https://rsms.me/inter/) and [Oswald](https://fonts.google.com/specimen/Oswald) fonts are distributed under the SIL Open Font License.
